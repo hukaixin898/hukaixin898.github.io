@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>呼噜听书官方版 | 免费多源在线听书 · 离线缓存 · Android</title>
+  <meta name="description" content="呼噜听书是一款免费 Android 在线听书 App，聚合多个听书站点资源，支持分类浏览、热搜推荐、离线缓存下载、书架续听、导入本地音频与书源管理，真人主播，随时随地畅听。" />
+  <meta name="keywords" content="呼噜听书,听书,有声小说,在线听书,免费听书,离线缓存,书源,Android听书App" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="呼噜听书官方版 | 呼噜呼噜，陪伴你度过每一个失眠的夜晚" />
+  <meta property="og:description" content="免费多源聚合在线听书，支持离线缓存、书架续听与本地音频导入。" />
+  <meta property="og:image" content="assets/icon.png" />
+  <link rel="icon" href="assets/icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "呼噜听书",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Android 8.0+",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+    "description": "免费多源聚合在线听书 App，支持离线缓存、书架续听、本地音频导入与书源管理。"
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #20afef;
+      --primary-dark: #1189c4;
+      --primary-soft: #e8f7fe;
+      --ink: #0b0f1a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --surface: #ffffff;
+      --bg: #f7f9fc;
+      --line: #e6ecf3;
+      --warm: #f4a261;
+      --radius: 18px;
+      --shadow-sm: 0 1px 2px rgba(11, 15, 26, .04), 0 4px 14px rgba(11, 15, 26, .05);
+      --shadow-md: 0 8px 20px rgba(11, 15, 26, .07), 0 20px 48px rgba(11, 15, 26, .09);
+      --ease: cubic-bezier(.2, 0, 0, 1);
+      --spring: cubic-bezier(.34, 1.56, .64, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink-2);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1140px, 100% - 40px); margin-inline: auto; }
+    h1, h2, h3 { color: var(--ink); line-height: 1.25; margin: 0; letter-spacing: -.02em; }
+    h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; text-align: center; }
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .section-head p { color: var(--muted); margin: 12px auto 0; max-width: 560px; font-size: 15px; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em;
+      color: var(--primary-dark); background: var(--primary-soft);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: saturate(160%) blur(14px);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow .25s var(--ease);
+    }
+    .nav.scrolled { box-shadow: var(--shadow-sm); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 800; color: var(--ink); }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 2px 8px rgba(32, 175, 239, .28); }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+    .nav-links a { transition: color .2s var(--ease); }
+    .nav-links a:hover { color: var(--primary-dark); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--primary); color: #fff; font-size: 14px; font-weight: 700;
+      padding: 10px 18px; border-radius: 11px; box-shadow: 0 4px 14px rgba(32, 175, 239, .3);
+      transition: transform .2s var(--spring), filter .2s var(--ease);
+    }
+    .nav-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .nav-cta:active { transform: scale(.97); }
+    .menu-btn { display: none; border: 0; background: transparent; color: var(--ink); padding: 8px; cursor: pointer; }
+    .mobile-menu { display: none; padding: 8px 20px 18px; border-top: 1px solid var(--line); background: #fff; }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 4px; }
+    .mobile-menu a { padding: 10px 6px; font-weight: 600; font-size: 15px; border-radius: 8px; }
+    .mobile-menu a:hover { background: var(--primary-soft); color: var(--primary-dark); }
+
+    .hero {
+      position: relative; overflow: hidden; color: #e6eef7;
+      background: radial-gradient(900px 520px at 78% 18%, rgba(32, 175, 239, .22), transparent 62%),
+                  radial-gradient(700px 460px at 12% 88%, rgba(244, 162, 97, .12), transparent 60%),
+                  linear-gradient(145deg, #0b0f1a 0%, #111c33 52%, #0b1526 100%);
+      padding: clamp(64px, 8vw, 104px) 0 clamp(72px, 9vw, 116px);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 28px 28px; mask-image: linear-gradient(to bottom, transparent, #000 40%, transparent);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+    .hero h1 { color: #fff; font-size: clamp(40px, 5.6vw, 64px); font-weight: 900; letter-spacing: -.03em; }
+    .hero .slogan { margin: 18px 0 0; font-size: clamp(17px, 2vw, 21px); color: #c8d9ea; font-weight: 500; }
+    .hero .lead { margin: 22px 0 0; max-width: 500px; color: #93a7be; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 50px; padding: 0 26px; border-radius: 13px; font-size: 15.5px; font-weight: 700;
+      transition: transform .2s var(--spring), filter .2s var(--ease), background .2s var(--ease);
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #0ea5e9); color: #fff; box-shadow: 0 10px 28px rgba(32, 175, 239, .34); }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-2px); }
+    .btn-primary:active { transform: scale(.97); }
+    .btn-ghost { background: rgba(255, 255, 255, .08); color: #e6eef7; border: 1px solid rgba(255, 255, 255, .16); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .15); transform: translateY(-2px); }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .hero-tags span { font-size: 12.5px; color: #a9bdd2; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.04); }
+    .hero-phone { display: flex; justify-content: center; }
+    .phone {
+      width: min(290px, 78vw); padding: 10px; border-radius: 40px;
+      background: linear-gradient(160deg, #2a3448, #121824);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(32,175,239,.16);
+      transform: rotate(-2deg); transition: transform .4s var(--spring);
+    }
+    .phone:hover { transform: rotate(0deg) translateY(-6px); }
+    .phone-notch { width: 92px; height: 18px; border-radius: 0 0 14px 14px; background: #121824; margin: -10px auto 8px; }
+    .phone img { border-radius: 30px; width: 100%; }
+
+    section.block { padding: clamp(64px, 8vw, 96px) 0; }
+    .alt { background: #fff; border-block: 1px solid var(--line); }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .feature {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 30px 28px; box-shadow: var(--shadow-sm);
+      transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s var(--ease);
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #cdeaf8; }
+    .feature .icon {
+      width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--primary-soft); color: var(--primary-dark);
+    }
+    .feature:nth-child(2) .icon { background: #e7f8f0; color: #0f9d68; }
+    .feature:nth-child(3) .icon { background: #fff0ec; color: #e0563b; }
+    .feature:nth-child(4) .icon { background: #f1edff; color: #7b61ff; }
+    .feature:nth-child(5) .icon { background: #fff6e5; color: #d9822b; }
+    .feature:nth-child(6) .icon { background: #e8f5fa; color: #0e8ba8; }
+    .feature h3 { font-size: 18px; margin: 18px 0 8px; font-weight: 750; }
+    .feature p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .gallery-wrap { position: relative; }
+    .gallery {
+      display: flex; gap: 20px; overflow-x: auto; padding: 12px 4px 24px;
+      scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #cbd8e6 transparent;
+    }
+    .gallery::-webkit-scrollbar { height: 7px; }
+    .gallery::-webkit-scrollbar-thumb { background: #cbd8e6; border-radius: 99px; }
+    .shot {
+      flex: 0 0 250px; scroll-snap-align: center; cursor: zoom-in;
+      background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 10px;
+      box-shadow: var(--shadow-sm); transition: transform .28s var(--ease), box-shadow .28s var(--ease);
+    }
+    .shot:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .shot img { width: 100%; border-radius: 14px; background: #f1f5f9; }
+    .shot figcaption { text-align: center; font-size: 13.5px; font-weight: 650; color: var(--ink-2); padding: 12px 4px 4px; }
+    .gallery-hint { text-align: center; font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .req-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; max-width: 780px; margin-inline: auto; }
+    .req-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow-sm); }
+    .req-card h3 { font-size: 18px; display: flex; align-items: center; gap: 10px; }
+    .req-card ul { list-style: none; padding: 0; margin: 16px 0 0; }
+    .req-card li { position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+    .req-card li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+
+    .faq { max-width: 760px; margin-inline: auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 0 22px; box-shadow: var(--shadow-sm); transition: border-color .2s var(--ease);
+    }
+    details[open] { border-color: #bde5f7; }
+    summary {
+      list-style: none; cursor: pointer; padding: 19px 0; font-weight: 700; font-size: 15.5px; color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .chev { flex: none; color: var(--muted); transition: transform .25s var(--ease); }
+    details[open] summary .chev { transform: rotate(180deg); color: var(--primary-dark); }
+    details p { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+
+    .cta {
+      text-align: center; color: #fff;
+      background: radial-gradient(600px 300px at 50% 0%, rgba(32,175,239,.35), transparent 70%),
+                  linear-gradient(135deg, #0b1220, #142a44);
+      padding: clamp(60px, 8vw, 88px) 0;
+    }
+    .cta h2 { color: #fff; }
+    .cta p { color: #a8bdd2; margin: 14px 0 30px; font-size: 15.5px; }
+    .cta .btn-primary { background: linear-gradient(135deg, var(--primary), #0ea5e9); }
+    .cta .version { margin-top: 16px; font-size: 12.5px; color: #7f97b0; }
+
+    footer { background: #0b0f1a; color: #7f93ab; padding: 34px 0; font-size: 13px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--primary); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; display: none; place-items: center;
+      background: rgba(7, 11, 20, .88); padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-height: 88vh; max-width: min(92vw, 460px); border-radius: 20px; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+    .lightbox .close { position: fixed; top: 22px; right: 26px; color: #fff; font-size: 34px; line-height: 1; cursor: pointer; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; text-align: center; }
+      .hero .lead { margin-inline: auto; }
+      .hero-actions, .hero-tags { justify-content: center; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-links, .nav .nav-cta { display: none; }
+      .menu-btn { display: block; }
+      .features, .req-grid { grid-template-columns: 1fr; }
+      .container { width: min(1140px, 100% - 32px); }
+      .shot { flex-basis: 210px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top"><img src="assets/icon.png" alt="呼噜听书图标" />呼噜听书</a>
+      <div class="nav-links">
+        <a href="#features">核心功能</a>
+        <a href="#screenshots">界面预览</a>
+        <a href="#requirements">系统要求</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <a class="nav-cta" href="https://wwban.lanzouc.com/hulubookupdate" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        下载 APK
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="展开菜单" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#features">核心功能</a>
+      <a href="#screenshots">界面预览</a>
+      <a href="#requirements">系统要求</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://wwban.lanzouc.com/hulubookupdate" target="_blank" rel="noopener noreferrer">立即下载 APK</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" style="background:rgba(32,175,239,.16);color:#7fd6ff">ANDROID · 免费</span>
+        <h1>呼噜听书</h1>
+        <p class="slogan">呼噜呼噜，陪伴你度过每一个失眠的夜晚</p>
+        <p class="lead">免费多源聚合在线听书，把小说、评书、有声书装进口袋。分类找书、离线缓存、书架续听，走路坐车都能听，解放双手双眼。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wwban.lanzouc.com/hulubookupdate" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            立即下载 APP
+          </a>
+          <a class="btn btn-ghost" href="#screenshots">查看界面预览</a>
+        </div>
+        <div class="hero-tags">
+          <span>Android 8.0+</span><span>多书源聚合</span><span>离线缓存</span><span>本地音频导入</span><span>免费使用</span>
+        </div>
+      </div>
+      <div class="hero-phone">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <img src="assets/screens/01-home.png" alt="呼噜听书首页推荐界面" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FEATURES</span>
+          <h2>核心功能</h2>
+          <p>为「听」这件事打磨的每一个细节，让找书更轻松、收听更省心。</p>
+        </div>
+        <div class="features">
+          <article class="feature reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <h3>海量书库 · 多源聚合</h3>
+            <p>聚合多个听书站点资源，玄幻、都市、悬疑、评书等分类一站浏览，还可自由开关书源。</p>
+          </article>
+          <article class="feature reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div>
+            <h3>真人主播 · 沉浸收听</h3>
+            <p>支持倍速播放、跳过片头片尾、定时关闭与播放页收藏，睡前听书安心入睡。</p>
+          </article>
+          <article class="feature reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+            <h3>离线缓存 · 随时畅听</h3>
+            <p>按本按集下载到本地，支持自定义目录与容量上限，无网络也能接着听。</p>
+          </article>
+          <article class="feature reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>书架续听 · 进度不丢</h3>
+            <p>收藏的书自动记录听到第几集，继续收听一键回到上次位置，多本书自由切换。</p>
+          </article>
+          <article class="feature reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <h3>导入本地音频</h3>
+            <p>把手机里已有的 mp3、m4a 等音频导入书架，和在线书源一起统一管理、离线收听。</p>
+          </article>
+          <article class="feature reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></div>
+            <h3>书源管理 · 自主可控</h3>
+            <p>在「我的 → 书源管理」逐个开关书源，关闭后不参与搜索、推荐与播放，干净随心。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="screenshots">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">PREVIEW</span>
+          <h2>界面预览</h2>
+          <p>真实界面，左右滑动查看，点击任意截图可放大。</p>
+        </div>
+        <div class="gallery-wrap reveal">
+          <div class="gallery" id="gallery">
+            <figure class="shot"><img src="assets/screens/01-home.png" alt="首页推荐" loading="lazy" /><figcaption>首页推荐</figcaption></figure>
+            <figure class="shot"><img src="assets/screens/02-category.png" alt="分类浏览" loading="lazy" /><figcaption>分类浏览</figcaption></figure>
+            <figure class="shot"><img src="assets/screens/03-detail.png" alt="书籍详情与目录" loading="lazy" /><figcaption>书籍详情</figcaption></figure>
+            <figure class="shot"><img src="assets/screens/04-player.png" alt="播放页" loading="lazy" /><figcaption>播放页</figcaption></figure>
+            <figure class="shot"><img src="assets/screens/05-shelf.png" alt="我的书架" loading="lazy" /><figcaption>我的书架</figcaption></figure>
+            <figure class="shot"><img src="assets/screens/06-local.png" alt="导入本地音频" loading="lazy" /><figcaption>导入本地音频</figcaption></figure>
+            <figure class="shot"><img src="assets/screens/07-sources.png" alt="书源管理" loading="lazy" /><figcaption>书源管理</figcaption></figure>
+          </div>
+          <p class="gallery-hint">← 左右滑动查看更多 →</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="requirements">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">REQUIREMENTS</span>
+          <h2>系统要求</h2>
+          <p>轻量安装，主流安卓机型均可流畅运行。</p>
+        </div>
+        <div class="req-grid reveal">
+          <div class="req-card">
+            <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>运行环境</h3>
+            <ul>
+              <li>Android 8.0 及以上</li>
+              <li>建议 2 GB RAM 及以上</li>
+              <li>约 100 MB 可用存储空间</li>
+            </ul>
+          </div>
+          <div class="req-card">
+            <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>安装与使用</h3>
+            <ul>
+              <li>免费版，无需注册登录即可使用</li>
+              <li>安装需允许「安装未知应用」权限</li>
+              <li>联网获取在线书源，缓存后可离线收听</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>呼噜听书是免费的吗？<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>是的，App 提供免费的在线收听与离线缓存服务，安装后即可使用，无需注册或付费。</p>
+          </details>
+          <details>
+            <summary>能离线听吗？<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>可以。把喜欢的书籍下载到本地后，即使没有网络也能收听；也可以导入手机中已有的本地音频文件统一管理。</p>
+          </details>
+          <details>
+            <summary>书源可以自己管理吗？<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>可以。进入「我的 → 书源管理」即可逐个开启或关闭书源；关闭的书源不会参与搜索、推荐、播放与下载。</p>
+          </details>
+          <details>
+            <summary>支持定时关闭和倍速吗？<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>支持。播放页提供倍速选择、跳过片头片尾、定时关闭与收藏星标，适合睡前和通勤场景。</p>
+          </details>
+          <details>
+            <summary>如何安装 APK？<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p>点击页面的「立即下载 APP」获取安装包，下载完成后打开，按系统提示允许安装未知来源应用即可。若已有旧版本，直接覆盖安装即可升级。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>戴上耳机，用耳朵聆听世界</h2>
+        <p>呼噜呼噜，陪伴你度过每一个失眠的夜晚</p>
+        <a class="btn btn-primary" href="https://wwban.lanzouc.com/hulubookupdate" target="_blank" rel="noopener noreferrer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          立即下载呼噜听书
+        </a>
+        <p class="version">Android 8.0+ · 免费下载</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 呼噜听书 · 保留所有权利</p>
+      <div class="footer-links">
+        <a href="#features">核心功能</a>
+        <a href="#screenshots">界面预览</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://wwban.lanzouc.com/hulubookupdate" target="_blank" rel="noopener noreferrer">下载 APK</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览">
+    <span class="close" id="lightboxClose" aria-label="关闭">&times;</span>
+    <img id="lightboxImg" src="" alt="界面预览大图" />
+  </div>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 12), { passive: true });
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    document.querySelectorAll('.shot img').forEach(img => {
+      img.parentElement.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    const closeLightbox = () => lightbox.classList.remove('open');
+    lightbox.addEventListener('click', closeLightbox);
+    addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
